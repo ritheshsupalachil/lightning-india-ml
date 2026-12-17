@@ -1,0 +1,60 @@
+{
+  "model": "Mostajabi et al. 2019 (XGBoost vs persistence/CAPE baselines)",
+  "reimplemented_for": "India ERA5-ISS-LIS domain (this study)",
+  "features_used": [
+    "sp",
+    "t2m",
+    "d2m",
+    "wind_speed"
+  ],
+  "competitor_baselines": {
+    "persistence": {
+      "auc_roc": 0.5033244571441453,
+      "auc_pr": 0.00027669979380595254,
+      "tss": 0.006648914288290557,
+      "ets": 0.0033358411028545816,
+      "hss": 0.006649500528532631,
+      "pod": 0.0068783068783068784,
+      "far": 0.9931204798024343,
+      "thr": 0.5,
+      "tp": 39,
+      "fp": 5630,
+      "fn": 5631,
+      "tn": 24537447
+    },
+    "cape_threshold": {
+      "auc_roc": 0.8059820078140595,
+      "auc_pr": 0.0008482766556553162,
+      "tss": 0.4313956160230747,
+      "ets": 0.0005003854953928806,
+      "hss": 0.0010002704699511276,
+      "pod": 0.6303350970017637,
+      "far": 0.9992685464109758,
+      "thr": 0.04489634558558464,
+      "tp": 3574,
+      "fp": 4882587,
+      "fn": 2096,
+      "tn": 19660490,
+      "tss_ci_lo": 0.365754075698424,
+      "tss_ci_hi": 0.489699766563823
+    }
+  },
+  "note": "hourly window used (native resolution of fused ISS-LIS grid); their original windows were 10/20/30-min, not reproducible from this hourly-binned satellite product -- disclosed limitation. wind_speed derived from raw u10/v10.",
+  "test_metrics": {
+    "auc_roc": 0.8587527277550497,
+    "auc_pr": 0.0013019170040921447,
+    "tss": 0.544100975281085,
+    "ets": 0.0006345082984234219,
+    "hss": 0.001268211905868411,
+    "pod": 0.7419753086419754,
+    "far": 0.9991344782551805,
+    "thr": 0.47946610677242274,
+    "tp": 4207,
+    "fp": 4856445,
+    "fn": 1463,
+    "tn": 19686632,
+    "tss_ci_lo": 0.4816524784267301,
+    "tss_ci_hi": 0.5945382061065189
+  },
+  "timestamp": "2026-07-14T12:26:51.326173+00:00"
+}

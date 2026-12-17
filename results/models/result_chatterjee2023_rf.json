@@ -1,0 +1,36 @@
+{
+  "model": "Chatterjee et al. 2023 (K-means regionalization + Random Forest, monthly density regression)",
+  "reimplemented_for": "India ERA5-ISS-LIS domain (this study)",
+  "features_used": [
+    "cape",
+    "q_1000hPa",
+    "q_850hPa",
+    "q_700hPa",
+    "q_500hPa",
+    "t2m",
+    "kx",
+    "tclw",
+    "tciw"
+  ],
+  "n_clusters": 7,
+  "r2_score": -0.1642451849659914,
+  "their_reported_r2": "0.71-0.81",
+  "note": "faithful reimplementation of their K-means regionalization + per-cluster RF regression on monthly density, not a flat classifier; density thresholded post-hoc for TSS/AUC comparability with the other 8 models in this study. tclw/tciw used as cloud-particle-size proxy.",
+  "test_metrics": {
+    "auc_roc": 0.7743658149580805,
+    "auc_pr": 0.04693531466827285,
+    "tss": 0.37711354260847607,
+    "ets": 0.021789427141008077,
+    "hss": 0.04264954512589826,
+    "pod": 0.5726448269479919,
+    "far": 0.9660648869195165,
+    "thr": 0.004812384702272833,
+    "tp": 3094,
+    "fp": 88080,
+    "fn": 2309,
+    "tn": 362385,
+    "tss_ci_lo": 0.36382778076609823,
+    "tss_ci_hi": 0.39050293939644226
+  },
+  "timestamp": "2026-07-15T04:22:04.690102+00:00"
+}
